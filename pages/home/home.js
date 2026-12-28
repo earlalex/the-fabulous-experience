@@ -14,8 +14,8 @@ export async function initHomePage() {
   if (realityGrid) {
     realityGrid.innerHTML = REALITY_SEASON_1_EPISODES.map((ep, idx) => `
       <article class="fe-card ${idx === 0 ? 'fe-card-featured' : ''}" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="position: relative; aspect-ratio: 16/9; background: #000;">
-          <img src="${escapeHTML(ep.poster)}" alt="${escapeHTML(ep.title)}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top center;" />
+        <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000;">
+          <img src="${escapeHTML(ep.poster)}" alt="${escapeHTML(ep.title)}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;" />
           <span class="fe-badge fe-badge-gold" style="position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(9,9,12,0.88);">${escapeHTML(ep.episodeNum)} &bull; ${escapeHTML(ep.status)}</span>
           <span style="position: absolute; bottom: 0.75rem; right: 0.75rem; background: rgba(9,9,12,0.88); color: #F8F6F0; padding: 2px 8px; font-size: 0.74rem; font-weight: 800;">${escapeHTML(ep.duration)}</span>
         </div>
