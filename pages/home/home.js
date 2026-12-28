@@ -63,15 +63,15 @@ export async function initHomePage() {
     });
   }
 
-  // 3. Quick Ticket CTAs
+  // 3. Quick Free RSVP & Show Support Donation CTAs
   document.querySelectorAll('.fe-quick-ticket').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.tier === 'vip') {
-        universalCart.addItem('fe-comedy-friday-1', 'ticket', 'fe-comedy-friday-1-vip-table', 1, 120, 'The Fabulous Comedy Experience — VIP Lounge Table (4 Guests)');
-        toast.success('VIP Lounge Table ($120) added to cart!');
+      if (btn.dataset.tier === 'donate') {
+        universalCart.addItem('fe-comedy-friday-1', 'ticket', 'fe-comedy-friday-1-donation-10', 1, 10, 'The Fabulous Comedy Experience — Community Supporter Donation ($10)');
+        toast.success('Thank you! $10 Show Support Donation added to cart.');
       } else {
-        universalCart.addItem('fe-comedy-friday-1', 'ticket', 'fe-comedy-friday-1-ga', 1, 20, 'The Fabulous Comedy Experience — General Admission Seat');
-        toast.success('Friday Comedy GA Seat ($20) added to cart!');
+        universalCart.addItem('fe-comedy-friday-1', 'ticket', 'fe-comedy-friday-1-free-rsvp', 1, 0, 'The Fabulous Comedy Experience — FREE Friday Open-Mic RSVP ($0)');
+        toast.success('FREE Friday Comedy RSVP ($0) added! Doors & sign-ups at 7:30 PM, show 8–10 PM.');
       }
     });
   });

@@ -40,7 +40,7 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 const SITE_URL = process.env.SITE_CANONICAL_URL || 'https://thefabulousexperience.com';
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="The Fabulous Experience in North Scottsdale — Friday Night Live Stand-Up Comedy (6–10 PM), The Fabulous Reality Experience docu-series with Boris Shakarov, and F.E. TV live broadcasts." />
+  <meta name="description" content="The Fabulous Experience in North Scottsdale — FREE Friday Open-Mic Stand-Up Comedy (Sign-ups 7:30 PM, Show 8–10 PM, free pizza &amp; drinks, donations welcomed, $50 1st-place cash prize), The Fabulous Reality Experience docu-series, and F.E. TV." />
   <link rel="canonical" href="${SITE_URL}/" />
   <meta property="og:title" content="The Fabulous Experience | Scottsdale Comedy Lounge, Reality Series &amp; F.E. TV" />
   <meta property="og:description" content="Where Scottsdale entrepreneurship meets stand-up comedy &amp; authentic behind-the-chair storytelling. Reserve Friday Comedy seats, stream Season 1 Reality episodes, and watch F.E. TV." />
@@ -104,12 +104,12 @@ const HEAD_INJECT_HTML = `
         },
         "offers": {
           "@type": "Offer",
-          "price": "20.00",
+          "price": "0.00",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "${SITE_URL}/events"
         },
-        "description": "Every Friday night (18+), doors & networking open at 6:00 PM MST with live stand-up comedy & open mic from 7:00 PM to 10:00 PM hosted with Nick Stamos."
+        "description": "FREE Friday Night Stand-Up Comedy & Open-Mic Competition (18+): sign-ups start at 7:30 PM MST, live show 8:00–10:00 PM with complimentary pizza & drinks (donations welcomed), weekly special word challenge, $50 1st-place cash prize, and 2nd & 3rd place prizes."
       }
     ]
   }
@@ -119,9 +119,9 @@ const HEAD_INJECT_HTML = `
 const SEO_FALLBACK_HTML = `
   <section class="fe-ssr-fallback" style="max-width:960px;margin:0 auto;padding:4rem 1.5rem;color:#f5f5f5;">
     <h1>The Fabulous Experience — Scottsdale Comedy Lounge, Reality Series &amp; F.E. TV</h1>
-    <p>Home of The Fabulous Comedy Experience (every Friday 6–10 PM MST at 20701 N. Scottsdale Rd, Suite 103C), The Fabulous Reality Experience docu-series hosted by Boris Shakarov ("Boris the Butcher — your Business Guru") with Kokora Productions, and F.E. TV live comedy broadcasts.</p>
+    <p>Home of The Fabulous Comedy Experience (FREE Friday Open Mic — sign-ups 7:30 PM, live show 8–10 PM MST, free pizza &amp; drinks, donations welcomed, $50 1st-place cash prize + 2nd &amp; 3rd prizes &amp; weekly special word challenge), The Fabulous Reality Experience docu-series hosted by Boris Shakarov with Kokora Productions, and F.E. TV live broadcasts.</p>
     <ul>
-      <li><a href="/events">Reserve Friday Comedy Tickets ($20 GA / VIP Tables)</a></li>
+      <li><a href="/events">FREE Friday Comedy RSVP, Contest Rules &amp; Donations</a></li>
       <li><a href="/videos">Watch The Fabulous Reality Experience &amp; F.E. TV Live Streams</a></li>
       <li><a href="/shop">Show Sponsorships, 9-TV Packages &amp; Official Merch</a></li>
       <li><a href="/contact">Open-Mic Comic Sign-Up, Guest Inquiries &amp; Sponsors</a></li>

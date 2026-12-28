@@ -76,10 +76,10 @@ body {
 }
 
 #utility-header .utility-left::after {
-  content: "ON AIR  •  F.E. TV SCOTTSDALE  •  FRIDAY COMEDY DOORS 6 PM / SHOW 7–10 PM MST";
+  content: "ON AIR  •  F.E. TV SCOTTSDALE  •  FRIDAY FREE COMEDY: SIGN-UPS 7:30 PM  •  SHOW 8–10 PM MST";
   font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #FFE082;
 }

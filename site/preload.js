@@ -6,7 +6,7 @@
 (function hydrateFabulousExperience() {
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v3_broadcast_marquee';
+    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v4_free_openmic';
 
     const FE_THEME = {
       name: 'The Fabulous Experience — Midnight Velvet & Broadcast Gold',
@@ -61,8 +61,8 @@
       chatbot: {
         enabled: true,
         name: 'Fabulous Experience Concierge',
-        systemPrompt: 'You are the concierge for The Fabulous Experience in North Scottsdale (20701 N. Scottsdale Rd, Suite 103C, Scottsdale, AZ 85255; contact@thefabulousexperience.com; (480) 513-1099). Help guests reserve seats for The Fabulous Comedy Experience every Friday night (18+, Doors & Networking 6:00 PM MST, Live Comedy & Open Mic 7:00–10:00 PM with host Nick Stamos; GA $20, Front-Row VIP Pair $65, VIP Table for 4 $120), learn about The Fabulous Reality Experience docu-series hosted by Boris Shakarov ("Boris the Butcher — your Business Guru") produced with Kokora Productions, watch F.E. TV live streams (@thefabulousstudio), sign up as an open-mic comic, or book comedy/9-TV/livestream sponsorships.',
-        welcomeMessage: 'Welcome to The Fabulous Experience! Grab Friday Comedy Lounge tickets (Doors 6 PM · Show 7–10 PM), sign up for Open Mic, stream F.E. TV & Season 1 Reality episodes, or inquire about sponsoring a show.'
+        systemPrompt: 'You are the concierge for The Fabulous Experience in North Scottsdale (20701 N. Scottsdale Rd, Suite 103C, Scottsdale, AZ 85255; contact@thefabulousexperience.com; (480) 513-1099). Help guests RSVP for The Fabulous Comedy Experience every Friday night (18+, FREE entry & FREE open mic — complimentary pizza & drinks provided, donations welcomed! Open-mic sign-ups start at 7:30 PM MST and the live comedy show & competition runs 8:00–10:00 PM with host Nick Stamos). Every Friday features a live open-mic contest with a weekly special/secret word comedians weave into their set: 1st place wins $50 cash and 2nd & 3rd place also receive prizes. Also help guests explore The Fabulous Reality Experience docu-series hosted by Boris Shakarov ("Boris the Butcher — your Business Guru") produced with Kokora Productions, watch F.E. TV live streams (@thefabulousstudio), sign up as an open-mic comic, or book comedy/9-TV/livestream sponsorships.',
+        welcomeMessage: 'Welcome to The Fabulous Experience! Every Friday is FREE stand-up & open mic (Sign-ups 7:30 PM · Show 8–10 PM, free pizza & drinks, donations welcomed, $50 1st-place prize + 2nd/3rd prizes & weekly secret word!). Stream F.E. TV & Season 1 Reality episodes or inquire about sponsoring.'
       },
       businessProfile: {
         isConfigured: true,
@@ -100,7 +100,19 @@
         senderName: 'The Fabulous Experience Billing'
       },
       features: {
-        webRadioPlayer: false
+        education: false,
+        academy: false,
+        courses: false,
+        podcast: false,
+        webRadioPlayer: false,
+        docs: false,
+        events: true,
+        videoPortal: true,
+        photoGallery: true,
+        liveStreaming: true,
+        shop: true,
+        googleReviews: true,
+        chatWidget: true
       }
     };
 

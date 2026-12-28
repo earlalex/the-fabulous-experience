@@ -133,8 +133,8 @@ export function buildFabulousExperienceContentSeed() {
       title: `The Fabulous Comedy Experience — ${meta.name}`,
       slug: id,
       date: fri.iso,
-      startTime: '6:00 PM – 10:00 PM MST (Doors 6 PM · Show 7 PM)',
-      description: `${meta.sub}. Hosted every Friday (18+) inside Fabulous Cuts at Grayhawk Plaza with Nick Stamos (@nickstamoscomedy), Crew of Creative Comedians (CCC), local food sponsors like Barro’s Pizza, and live streaming on F.E. TV.`,
+      startTime: 'Sign-Ups 7:30 PM • Live Show 8:00–10:00 PM MST',
+      description: `${meta.sub}. FREE entry & FREE open mic every Friday night (18+) inside Fabulous Cuts at Grayhawk Plaza — complimentary pizza & drinks provided (donations welcomed!). Open-mic sign-ups start at 7:30 PM; live comedy & weekly secret-word competition run 8:00–10:00 PM with host Nick Stamos ($50 cash 1st place + prizes for 2nd & 3rd place) and live streaming on F.E. TV.`,
       location: {
         type: 'physical',
         venueName: 'Fabulous Cuts Lounge (Grayhawk Plaza)',
@@ -146,28 +146,28 @@ export function buildFabulousExperienceContentSeed() {
       promoVideoUrl: './assets/media/fabulous-cuts-commercial.mp4',
       ticketTypes: [
         {
-          id: `${id}-ga`,
-          name: 'General Admission Seat',
-          price: 20.0,
-          capacity: 45,
-          sold: 16 + idx * 3,
-          description: '6:00 PM Doors & Networking + 7:00–10:00 PM Live Comedy & Open Mic.'
+          id: `${id}-free-rsvp`,
+          name: 'FREE Entry & Open-Mic RSVP (Pizza & Drinks Included)',
+          price: 0.0,
+          capacity: 60,
+          sold: 18 + idx * 3,
+          description: 'FREE admission every Friday! Sign-ups open 7:30 PM · Live Show & Contest 8:00–10:00 PM. Complimentary pizza & drinks provided — donations welcomed.'
         },
         {
-          id: `${id}-vip-pair`,
-          name: 'Front-Row Barber Chair VIP (2 Seats)',
-          price: 65.0,
-          capacity: 12,
-          sold: 4,
-          description: 'Priority front-row seats, $5 Fabulous Cuts grooming voucher, express check-in.'
+          id: `${id}-donation-10`,
+          name: 'Community Supporter Donation ($10)',
+          price: 10.0,
+          capacity: 40,
+          sold: 6,
+          description: 'Optional donation supporting free weekly pizza, drinks, and comedian prize payouts ($50 1st place + 2nd & 3rd prizes).'
         },
         {
-          id: `${id}-vip-table`,
-          name: 'VIP Lounge Table (4 Guests)',
-          price: 120.0,
-          capacity: 6,
-          sold: 2,
-          description: 'Reserved 4-guest VIP table with prime stage sightlines and post-show comic photo op.'
+          id: `${id}-donation-25`,
+          name: 'Comedy Lounge Patron Donation ($25)',
+          price: 25.0,
+          capacity: 20,
+          sold: 3,
+          description: 'Support Scottsdale’s free weekly comedy stage, live F.E. TV production, and open-mic prize pool.'
         }
       ],
       sponsorshipPackages: [
@@ -182,10 +182,9 @@ export function buildFabulousExperienceContentSeed() {
         }
       ],
       agenda: [
-        { time: '06:00 PM', title: 'Doors Open & Entrepreneur Networking', description: 'Check-in, refreshments, Barro’s Pizza & local Scottsdale founder mingling', speaker: 'Boris Shakarov & Crew' },
-        { time: '07:00 PM', title: 'Host Intro & Featured Comedians', description: 'High-energy kickoff & pro Arizona stand-up sets', speaker: 'Nick Stamos (@nickstamoscomedy)' },
-        { time: '07:30 PM', title: 'Open Mic & Keyword Challenge Sets', description: meta.sub, speaker: 'Valley Comics & Open Mic Roster' },
-        { time: '09:30 PM', title: 'Prize Giveaway & After-Show Hangout', description: 'Contest winner announcement & F.E. TV wrap-up', speaker: 'Full Cast' }
+        { time: '07:30 PM', title: 'Doors Open, Open-Mic Sign-Up List & Free Pizza/Drinks', description: 'Put your name on the open-mic list, grab complimentary pizza & drinks, network, and get this week’s Special Secret Word', speaker: 'Boris Shakarov & Crew' },
+        { time: '08:00 PM', title: 'Live Comedy Show & Weekly Secret-Word Competition', description: 'Host kickoff by Nick Stamos + Arizona stand-up comics competing with the weekly special word', speaker: 'Nick Stamos (@nickstamoscomedy)' },
+        { time: '09:30 PM', title: 'Contest Winners & Prize Payouts ($50 1st + 2nd & 3rd)', description: 'Audience & host vote crowns 1st Place ($50 cash), 2nd Place & 3rd Place prize winners + F.E. TV wrap-up', speaker: 'Full Lineup' }
       ],
       lineup: {
         hosts: ['Nick Stamos (@nickstamoscomedy)', 'Boris Shakarov'],
@@ -385,11 +384,26 @@ export function buildFabulousExperienceContentSeed() {
 
 export function seedFabulousExperience(configManager) {
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-  const SEED_VERSION = 'fabulous-experience-v2-clean-broadcast';
+  const SEED_VERSION = 'fabulous-experience-v3-free-openmic';
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('fresh') === '1') return;
 
   const PRIMARY_ADMIN = 'contact@thefabulousexperience.com';
+  const FE_FEATURES = {
+    education: false,
+    academy: false,
+    courses: false,
+    podcast: false,
+    webRadioPlayer: false,
+    docs: false,
+    events: true,
+    videoPortal: true,
+    photoGallery: true,
+    liveStreaming: true,
+    shop: true,
+    googleReviews: true,
+    chatWidget: true
+  };
   const NAV_ITEMS = [
     { label: 'Home', url: '/home', target: '_self', requiredRole: 'public' },
     { label: 'Comedy Shows', url: '/events', target: '_self', requiredRole: 'public' },
@@ -402,6 +416,7 @@ export function seedFabulousExperience(configManager) {
     configManager.current.isInstalled = true;
     configManager.current.siteLogo = null;
     configManager.current.navigation = NAV_ITEMS;
+    configManager.current.features = { ...(configManager.current.features || {}), ...FE_FEATURES };
     const currentAdmins = Array.isArray(configManager.current.adminEmails)
       ? configManager.current.adminEmails.filter((e) => e && e.toLowerCase() !== 'admin@earlalex.com')
       : [];
@@ -431,6 +446,7 @@ export function seedFabulousExperience(configManager) {
         ...existing,
         siteLogo: null,
         navigation: NAV_ITEMS,
+        features: { ...(existing.features || {}), ...FE_FEATURES },
         isInstalled: true,
         adminEmails: existingAdmins,
         email: { ...(existing.email || {}), defaultFromEmail: PRIMARY_ADMIN, inboundForwardingTarget: PRIMARY_ADMIN },
