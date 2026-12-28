@@ -6,7 +6,7 @@
 (function hydrateFabulousExperience() {
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v1';
+    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v2_admin_lock';
 
     const FE_THEME = {
       name: 'The Fabulous Experience — Obsidian, Crimson & Gold',
@@ -71,6 +71,25 @@
         naicsCode: '711110',
         naicsDefinition: 'Live Entertainment & Media Production'
       },
+      email: {
+        defaultFromEmail: 'contact@thefabulousexperience.com',
+        primaryProvider: 'Google Workspace',
+        inboundForwardingTarget: 'contact@thefabulousexperience.com',
+        isConfigured: false
+      },
+      google: {
+        ownerEmail: 'contact@thefabulousexperience.com'
+      },
+      marketing: {
+        gmailSender: 'contact@thefabulousexperience.com',
+        defaultSenderAlias: 'The Fabulous Experience'
+      },
+      billingIdentity: {
+        businessName: 'The Fabulous Experience',
+        billingEmail: 'contact@thefabulousexperience.com',
+        replyToEmail: 'contact@thefabulousexperience.com',
+        senderName: 'The Fabulous Experience Billing'
+      },
       features: {
         webRadioPlayer: false
       }
@@ -85,6 +104,11 @@
       const merged = {
         ...existingCfg,
         ...FE_CONFIG,
+        adminEmails: ['contact@thefabulousexperience.com'],
+        email: { ...(existingCfg.email || {}), ...FE_CONFIG.email },
+        google: { ...(existingCfg.google || {}), ...FE_CONFIG.google },
+        marketing: { ...(existingCfg.marketing || {}), ...FE_CONFIG.marketing },
+        billingIdentity: { ...(existingCfg.billingIdentity || {}), ...FE_CONFIG.billingIdentity },
         features: { ...(existingCfg.features || {}), ...FE_CONFIG.features },
         chatbot: { ...(existingCfg.chatbot || {}), ...FE_CONFIG.chatbot },
         businessProfile: { ...(existingCfg.businessProfile || {}), ...FE_CONFIG.businessProfile }
