@@ -1,0 +1,8 @@
+# Generated from earlalex/foundation on `npm run build` (never commit core files to thin child repos)
+dist/
+functions/
+utils/
+node_modules/
+.dev.vars
+.wrangler/
+.DS_Store

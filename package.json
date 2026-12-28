@@ -1,0 +1,14 @@
+{
+  "name": "the-fabulous-experience",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Fabulous Experience — Comedy Lounge, Reality Series & F.E. TV Media Network (Scottsdale, AZ)",
+  "scripts": {
+    "build": "node ./build.mjs",
+    "sync-core": "node ./build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
