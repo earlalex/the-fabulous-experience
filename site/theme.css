@@ -1,100 +1,271 @@
-/* site/theme.css — The Fabulous Experience (Obsidian, Stage Crimson & Broadcast Gold) */
+/* site/theme.css — The Fabulous Experience (Midnight Theater Velvet, Stage Crimson & Broadcast Gold) */
 :root {
-  --fe-obsidian: #09090C;
-  --fe-surface: #131318;
-  --fe-border: #26242C;
-  --fe-crimson: #C81E2B;
-  --fe-crimson-hover: #E63946;
-  --fe-gold: #D4AF37;
-  --fe-gold-soft: #E8C96D;
-  --fe-ivory: #F8F6F0;
-  --fe-muted: #A8A8B3;
-  --theme-color-primary: #C81E2B;
-  --theme-color-primary-hover: #E63946;
+  --fe-obsidian: #0A0610;
+  --fe-surface: #160E21;
+  --fe-border: #2D213D;
+  --fe-crimson: #E61E4D;
+  --fe-crimson-hover: #FF3864;
+  --fe-gold: #F2BC3B;
+  --fe-gold-soft: #FFE082;
+  --fe-ivory: #FAF7F0;
+  --fe-muted: #B8AFC8;
+  --theme-color-primary: #E61E4D;
+  --theme-color-primary-hover: #FF3864;
   --theme-color-on-primary: #FFFFFF;
-  --theme-color-surface: #131318;
-  --theme-color-background: #09090C;
-  --theme-color-text-primary: #F8F6F0;
-  --theme-color-text-secondary: #A8A8B3;
-  --theme-color-surface-alt: #0E0E13;
-  --theme-color-border: #26242C;
-  --theme-color-accent: #D4AF37;
-  --theme-layout-border-radius: 4px;
+  --theme-color-surface: #160E21;
+  --theme-color-background: #0A0610;
+  --theme-color-text-primary: #FAF7F0;
+  --theme-color-text-secondary: #B8AFC8;
+  --theme-color-surface-alt: #100918;
+  --theme-color-border: #2D213D;
+  --theme-color-accent: #F2BC3B;
+  --theme-layout-border-radius: 8px;
   --theme-layout-container-max-width: 1240px;
 }
 
 body {
-  background-color: #09090C;
-  color: #F8F6F0;
+  background-color: #0A0610;
+  color: #FAF7F0;
 }
 
 [data-foundation-theme="fabulous-experience"] radio-stream-player { display: none !important; }
 #app:has(.fe-fullbleed) { max-width: none; padding: 0; }
 
-#main-header {
-  background: rgba(9, 9, 12, 0.95) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.28) !important;
+/* ============================================================================
+   LATE-NIGHT BROADCAST TV NETWORK & VELVET COMEDY CLUB MARQUEE HEADER
+   Completely distinct from Fabulous Cuts' flat barbershop header
+   ============================================================================ */
+@keyframes fe-on-air-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(230, 30, 77, 0.75); }
+  50% { opacity: 0.65; box-shadow: 0 0 0 7px rgba(230, 30, 77, 0); }
 }
-#main-header .nav-link { color: #EAE8E0 !important; text-transform: uppercase; font-size: 0.78rem !important; letter-spacing: 0.08em; font-weight: 700 !important; }
-#main-header .nav-link:hover, #main-header .nav-link.active { color: #E8C96D !important; background: rgba(200, 30, 43, 0.16) !important; }
+
+#global-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+#utility-header {
+  background: linear-gradient(90deg, #160922 0%, #240B29 50%, #160922 100%) !important;
+  border-bottom: 1px solid rgba(242, 188, 59, 0.28) !important;
+  color: #D5CCE2 !important;
+  padding: 0.42rem 1.5rem !important;
+  font-size: 0.78rem !important;
+}
+
+#utility-header .utility-left > span:first-child,
+#utility-header .utility-left > span:nth-child(2) {
+  display: none !important;
+}
+
+#utility-header .utility-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+}
+
+#utility-header .utility-left::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #FF2E55;
+  display: inline-block;
+  animation: fe-on-air-pulse 1.6s ease-in-out infinite;
+}
+
+#utility-header .utility-left::after {
+  content: "ON AIR  •  F.E. TV SCOTTSDALE  •  FRIDAY COMEDY DOORS 6 PM / SHOW 7–10 PM MST";
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FFE082;
+}
+
+#main-header {
+  background: linear-gradient(180deg, rgba(22, 12, 34, 0.96) 0%, rgba(10, 6, 16, 0.96) 100%) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: none !important;
+  padding: 0.85rem 1.5rem !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+
+/* Glowing Broadcast Gold & Stage Crimson Marquee Bottom Hairline */
+#main-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #F2BC3B 18%, #E61E4D 50%, #F2BC3B 82%, transparent 100%);
+}
+
+#main-header .nav-container {
+  gap: 1rem;
+}
+
+#main-header .nav-container > a[href="/home"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.7rem !important;
+  text-decoration: none !important;
+}
+
+#main-header .nav-container > a[href="/home"]::before {
+  content: "F.E. TV";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.36rem 0.62rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #F2BC3B 0%, #D99B1C 100%);
+  color: #0D0714;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 18px rgba(242, 188, 59, 0.35);
+}
+
+#main-header .nav-container > a[href="/home"] span {
+  font-size: 1.08rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase !important;
+  color: #FAF7F0 !important;
+}
+
+#main-header .nav-menu {
+  gap: 0.45rem !important;
+}
+
+/* Rounded Frosted-Velvet Broadcast Pill Tabs */
+#main-header .nav-link {
+  color: #E7DFF2 !important;
+  text-transform: uppercase;
+  font-size: 0.73rem !important;
+  letter-spacing: 0.09em;
+  font-weight: 800 !important;
+  padding: 0.48rem 0.92rem !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(242, 188, 59, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+#main-header .nav-link:hover,
+#main-header .nav-link.active {
+  color: #FFE082 !important;
+  background: rgba(230, 30, 77, 0.2) !important;
+  border-color: rgba(242, 188, 59, 0.65) !important;
+}
+
+/* Highlighted Spotlight Gold Ticket CTA Pill */
+#main-header .nav-link[data-path="/events"] {
+  background: linear-gradient(135deg, #F2BC3B 0%, #DCA01E 100%) !important;
+  color: #0D0714 !important;
+  border-color: #FFE082 !important;
+  box-shadow: 0 6px 20px rgba(242, 188, 59, 0.32);
+}
+
+#main-header .nav-link[data-path="/events"]:hover {
+  background: #FFE082 !important;
+  color: #0A0610 !important;
+  transform: translateY(-1px);
+}
+
+#nav-auth-btn, #mobile-nav-auth-btn {
+  background: rgba(242, 188, 59, 0.15) !important;
+  color: #FFE082 !important;
+  border: 1px solid rgba(242, 188, 59, 0.48) !important;
+  border-radius: 999px !important;
+}
+
+#nav-admin-link, #mobile-nav-admin-link {
+  background: rgba(230, 30, 77, 0.25) !important;
+  color: #FFB3C4 !important;
+  border: 1px solid rgba(230, 30, 77, 0.55) !important;
+  border-radius: 999px !important;
+}
 
 .fe-container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
-.fe-section { padding: clamp(3.75rem, 6.5vw, 5.5rem) 0; border-bottom: 1px solid #22202A; }
-.fe-section-alt { background: #0E0E13; }
+.fe-section { padding: clamp(3.75rem, 6.5vw, 5.5rem) 0; border-bottom: 1px solid #261B36; }
+.fe-section-alt { background: #100918; }
 
 .fe-kicker {
   display: inline-flex; align-items: center; gap: 0.5rem;
   font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em;
-  color: #E8C96D; margin-bottom: 0.75rem;
+  color: #FFE082; margin-bottom: 0.75rem;
 }
-.fe-kicker::before { content: ""; width: 24px; height: 2px; background: #C81E2B; display: inline-block; }
+.fe-kicker::before { content: ""; width: 24px; height: 2px; background: #E61E4D; display: inline-block; }
 
-.fe-title { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; color: #F8F6F0; margin: 0 0 1rem 0; }
-.fe-subtitle { font-size: 1.04rem; color: #B4B4C2; line-height: 1.65; max-width: 700px; }
+.fe-title { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; color: #FAF7F0; margin: 0 0 1rem 0; }
+.fe-subtitle { font-size: 1.04rem; color: #C2B8D4; line-height: 1.65; max-width: 700px; }
 
 .fe-card {
-  background: #131318; border: 1px solid #26242C; border-radius: 4px; padding: 1.75rem;
+  background: #160E21; border: 1px solid #2D213D; border-radius: 10px; padding: 1.75rem;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.fe-card:hover { border-color: rgba(212, 175, 55, 0.5); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
-.fe-card-featured { border-top: 3px solid #D4AF37; background: linear-gradient(180deg, #1B171A 0%, #131318 100%); }
+.fe-card:hover { border-color: rgba(242, 188, 59, 0.55); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+.fe-card-featured { border-top: 3px solid #F2BC3B; background: linear-gradient(180deg, #211430 0%, #160E21 100%); }
 
 .fe-badge {
   display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em;
-  padding: 0.28rem 0.65rem; border-radius: 2px;
-  background: rgba(200, 30, 43, 0.18); color: #FF858D; border: 1px solid rgba(200, 30, 43, 0.45);
+  padding: 0.3rem 0.72rem; border-radius: 999px;
+  background: rgba(230, 30, 77, 0.2); color: #FF94AC; border: 1px solid rgba(230, 30, 77, 0.48);
 }
-.fe-badge-gold { background: rgba(212, 175, 55, 0.14); color: #E8C96D; border-color: rgba(212, 175, 55, 0.45); }
+.fe-badge-gold { background: rgba(242, 188, 59, 0.16); color: #FFE082; border-color: rgba(242, 188, 59, 0.5); }
 
 .fe-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  padding: 0.85rem 1.5rem; border-radius: 3px; font-size: 0.84rem; font-weight: 800;
+  padding: 0.85rem 1.55rem; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; cursor: pointer;
   border: 1px solid transparent; transition: all 0.2s ease;
 }
-.fe-btn-primary { background: #C81E2B; color: #FFFFFF !important; box-shadow: 0 8px 24px rgba(200, 30, 43, 0.34); }
-.fe-btn-primary:hover { background: #E63946; transform: translateY(-1px); }
-.fe-btn-gold { background: #D4AF37; color: #09090C !important; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28); }
-.fe-btn-gold:hover { background: #E8C96D; transform: translateY(-1px); }
-.fe-btn-outline { background: transparent; color: #F8F6F0 !important; border-color: rgba(212, 175, 55, 0.45); }
-.fe-btn-outline:hover { background: rgba(212, 175, 55, 0.14); border-color: #E8C96D; }
+.fe-btn-primary { background: #E61E4D; color: #FFFFFF !important; box-shadow: 0 8px 24px rgba(230, 30, 77, 0.36); }
+.fe-btn-primary:hover { background: #FF3864; transform: translateY(-1px); }
+.fe-btn-gold { background: linear-gradient(135deg, #F2BC3B 0%, #DDA01E 100%); color: #0A0610 !important; box-shadow: 0 8px 24px rgba(242, 188, 59, 0.32); }
+.fe-btn-gold:hover { background: #FFE082; transform: translateY(-1px); }
+.fe-btn-outline { background: rgba(255, 255, 255, 0.04); color: #FAF7F0 !important; border-color: rgba(242, 188, 59, 0.48); }
+.fe-btn-outline:hover { background: rgba(242, 188, 59, 0.16); border-color: #FFE082; }
 
-.fe-promo-strip {
-  background: linear-gradient(90deg, #5B0F17 0%, #24190B 50%, #5B0F17 100%);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.38);
-  padding: 0.8rem 1.25rem; color: #F8F6F0;
+.fe-channel-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.fe-channel-tile {
+  display: block;
+  text-decoration: none;
+  padding: 1.15rem 1.25rem;
+  background: rgba(16, 9, 25, 0.88);
+  border: 1px solid rgba(242, 188, 59, 0.24);
+  border-radius: 10px;
+  text-align: left;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.fe-channel-tile:hover {
+  transform: translateY(-3px);
+  border-color: #F2BC3B;
 }
 
 .fe-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
 .fe-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-@media (max-width: 960px) { .fe-grid-2, .fe-grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .fe-grid-2, .fe-grid-3, .fe-channel-strip { grid-template-columns: 1fr; } }
 
 html:not([data-high-contrast="true"]) #app .card,
 html:not([data-high-contrast="true"]) #app .event-card,
 html:not([data-high-contrast="true"]) #app .video-card,
-html:not([data-high-contrast="true"]) #app .gallery-card { background: #131318 !important; color: #F8F6F0 !important; border: 1px solid #26242C !important; }
+html:not([data-high-contrast="true"]) #app .gallery-card { background: #160E21 !important; color: #FAF7F0 !important; border: 1px solid #2D213D !important; border-radius: 10px !important; }
 html:not([data-high-contrast="true"]) #app input:not([type="checkbox"]):not([type="radio"]),
 html:not([data-high-contrast="true"]) #app select,
-html:not([data-high-contrast="true"]) #app textarea { background: #09090C !important; color: #F8F6F0 !important; border: 1px solid #2E2C36 !important; }
-html:not([data-high-contrast="true"]) #global-footer, html:not([data-high-contrast="true"]) app-footer { background: #060608 !important; border-top: 1px solid rgba(212, 175, 55, 0.25) !important; color: #F8F6F0 !important; }
+html:not([data-high-contrast="true"]) #app textarea { background: #0A0610 !important; color: #FAF7F0 !important; border: 1px solid #352748 !important; }
+html:not([data-high-contrast="true"]) #global-footer, html:not([data-high-contrast="true"]) app-footer { background: #07040B !important; border-top: 1px solid rgba(242, 188, 59, 0.28) !important; color: #FAF7F0 !important; }

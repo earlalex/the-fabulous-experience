@@ -385,13 +385,23 @@ export function buildFabulousExperienceContentSeed() {
 
 export function seedFabulousExperience(configManager) {
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-  const SEED_VERSION = 'fabulous-experience-v1-live';
+  const SEED_VERSION = 'fabulous-experience-v2-clean-broadcast';
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('fresh') === '1') return;
 
   const PRIMARY_ADMIN = 'contact@thefabulousexperience.com';
+  const NAV_ITEMS = [
+    { label: 'Home', url: '/home', target: '_self', requiredRole: 'public' },
+    { label: 'Comedy Shows', url: '/events', target: '_self', requiredRole: 'public' },
+    { label: 'F.E. TV & Reality', url: '/videos', target: '_self', requiredRole: 'public' },
+    { label: 'Photo Lounge', url: '/gallery', target: '_self', requiredRole: 'public' },
+    { label: 'Sponsors & Merch', url: '/shop', target: '_self', requiredRole: 'public' },
+    { label: 'Open Mic & Book', url: '/contact', target: '_self', requiredRole: 'public' }
+  ];
   if (configManager && configManager.current) {
     configManager.current.isInstalled = true;
+    configManager.current.siteLogo = null;
+    configManager.current.navigation = NAV_ITEMS;
     const currentAdmins = Array.isArray(configManager.current.adminEmails)
       ? configManager.current.adminEmails.filter((e) => e && e.toLowerCase() !== 'admin@earlalex.com')
       : [];
@@ -419,6 +429,8 @@ export function seedFabulousExperience(configManager) {
       localStorage.setItem('foundation_config', JSON.stringify({
         ...configManager.current,
         ...existing,
+        siteLogo: null,
+        navigation: NAV_ITEMS,
         isInstalled: true,
         adminEmails: existingAdmins,
         email: { ...(existing.email || {}), defaultFromEmail: PRIMARY_ADMIN, inboundForwardingTarget: PRIMARY_ADMIN },
@@ -431,7 +443,7 @@ export function seedFabulousExperience(configManager) {
     const seededItems = buildFabulousExperienceContentSeed();
     localStorage.setItem('foundation_local_content', JSON.stringify(seededItems));
     localStorage.setItem('foundation_content_seeded', 'true');
-    localStorage.setItem('foundation_content_seed_version', '2026-12-fe-v1');
+    localStorage.setItem('foundation_content_seed_version', '2026-12-fe-v2-clean');
     localStorage.setItem('fabulous_experience_seed_version', SEED_VERSION);
   }
 }

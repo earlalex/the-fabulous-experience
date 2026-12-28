@@ -6,21 +6,21 @@
 (function hydrateFabulousExperience() {
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v2_admin_lock';
+    const SEED_KEY = 'fabulous_experience_overlay_hydrated_v3_broadcast_marquee';
 
     const FE_THEME = {
-      name: 'The Fabulous Experience — Obsidian, Crimson & Gold',
+      name: 'The Fabulous Experience — Midnight Velvet & Broadcast Gold',
       colors: {
-        primary: '#C81E2B',
-        primaryHover: '#E63946',
+        primary: '#E61E4D',
+        primaryHover: '#FF3864',
         onPrimary: '#FFFFFF',
-        surface: '#131318',
-        surfaceAlt: '#0E0E13',
-        background: '#09090C',
-        textPrimary: '#F8F6F0',
-        textSecondary: '#A8A8B3',
-        border: '#26242C',
-        accent: '#D4AF37',
+        surface: '#160E21',
+        surfaceAlt: '#100918',
+        background: '#0A0610',
+        textPrimary: '#FAF7F0',
+        textSecondary: '#B8AFC8',
+        border: '#2D213D',
+        accent: '#F2BC3B',
         danger: '#F87171'
       },
       typography: {
@@ -41,7 +41,16 @@
     const FE_CONFIG = {
       siteTitle: 'The Fabulous Experience',
       siteTagline: 'Live Friday Stand-Up Comedy, The Fabulous Reality Experience & F.E. TV — Scottsdale, AZ.',
-      logoUrl: './assets/media/fabulous-cuts-logo.png',
+      logoUrl: '',
+      siteLogo: null,
+      navigation: [
+        { label: 'Home', url: '/home', target: '_self', requiredRole: 'public' },
+        { label: 'Comedy Shows', url: '/events', target: '_self', requiredRole: 'public' },
+        { label: 'F.E. TV & Reality', url: '/videos', target: '_self', requiredRole: 'public' },
+        { label: 'Photo Lounge', url: '/gallery', target: '_self', requiredRole: 'public' },
+        { label: 'Sponsors & Merch', url: '/shop', target: '_self', requiredRole: 'public' },
+        { label: 'Open Mic & Book', url: '/contact', target: '_self', requiredRole: 'public' }
+      ],
       isInstalled: true,
       adminEmails: ['contact@thefabulousexperience.com'],
       socialLinks: {
@@ -104,6 +113,8 @@
       const merged = {
         ...existingCfg,
         ...FE_CONFIG,
+        siteLogo: null,
+        navigation: FE_CONFIG.navigation,
         adminEmails: ['contact@thefabulousexperience.com'],
         email: { ...(existingCfg.email || {}), ...FE_CONFIG.email },
         google: { ...(existingCfg.google || {}), ...FE_CONFIG.google },
