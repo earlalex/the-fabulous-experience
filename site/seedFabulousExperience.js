@@ -201,13 +201,13 @@ export function buildFabulousExperienceContentSeed() {
       type: 'video',
       id: 'fe-vid-live-1',
       title: 'The Fabulous Comedy Show LIVE — Full 2-Hour Friday Broadcast (F.E. TV)',
-      description: 'Live stand-up comedy, crowd work, and Scottsdale barbershop energy streamed directly from Grayhawk Plaza on F.E. TV (@thefabulousstudio).',
-      url: 'https://www.youtube.com/watch?v=k1AWmXWb8eY',
-      streamUrl: 'https://www.youtube.com/embed/k1AWmXWb8eY',
+      description: 'Full 2+ hour live stand-up comedy broadcast, crowd work, and Scottsdale barbershop energy streamed directly from Grayhawk Plaza on F.E. TV (@thefabulousstudio).',
+      url: 'https://www.youtube.com/watch?v=5koJ3ybPjHU',
+      streamUrl: 'https://www.youtube-nocookie.com/embed/5koJ3ybPjHU?rel=0',
       poster: './assets/media/comedy-crowd-inside.jpg',
       thumbnail: './assets/media/comedy-crowd-inside.jpg',
       category: 'F.E. TV Live Comedy',
-      duration: '2:20:40',
+      duration: '2:06:30',
       views: 5400,
       isLive: true,
       author: 'F.E. TV (@thefabulousstudio)',
@@ -217,14 +217,14 @@ export function buildFabulousExperienceContentSeed() {
     {
       type: 'video',
       id: 'fe-vid-live-2',
-      title: 'The Fabulous Comedy Show LIVE — Stand-Up Showcase Archive (F.E. TV)',
-      description: 'Two+ hours of Arizona comics testing fresh material and roasting the front row inside Fabulous Cuts.',
-      url: 'https://www.youtube.com/watch?v=5koJ3ybPjHU',
-      streamUrl: 'https://www.youtube.com/embed/5koJ3ybPjHU',
+      title: 'The Fabulous Comedy Show LIVE — Friday Stage Highlight (F.E. TV)',
+      description: 'Live Friday night stand-up highlight from inside Fabulous Cuts Lounge at Grayhawk Plaza — open mic energy, sharp crowd work, and weekly contest laughs.',
+      url: 'https://www.youtube.com/watch?v=rcqKT2JjGs0',
+      streamUrl: 'https://www.youtube-nocookie.com/embed/rcqKT2JjGs0?rel=0',
       poster: './assets/media/comedy-friday-flyer.jpg',
       thumbnail: './assets/media/comedy-friday-flyer.jpg',
       category: 'F.E. TV Live Comedy',
-      duration: '2:06:30',
+      duration: '01:38',
       views: 4120,
       isLive: false,
       author: 'F.E. TV (@thefabulousstudio)',
@@ -234,14 +234,14 @@ export function buildFabulousExperienceContentSeed() {
     {
       type: 'video',
       id: 'fe-vid-live-3',
-      title: 'The Fabulous Comedy Show LIVE — Late Lounge Edition (F.E. TV)',
-      description: 'Unfiltered Friday night sets broadcast via Restream from 20701 N. Scottsdale Rd, Suite 103C.',
-      url: 'https://www.youtube.com/watch?v=wshpHVDfaK4',
-      streamUrl: 'https://www.youtube.com/embed/wshpHVDfaK4',
+      title: 'Friday Night Stand-Up Crowd Work — F.E. TV Highlight Clip',
+      description: 'Unfiltered Arizona stand-up crowd work captured live on stage inside Fabulous Cuts (20701 N. Scottsdale Rd, Suite 103C).',
+      url: 'https://www.youtube.com/watch?v=yzTk7mcvZKw',
+      streamUrl: 'https://www.youtube-nocookie.com/embed/yzTk7mcvZKw?rel=0',
       poster: './assets/media/comedy-emblem-ccc.jpg',
       thumbnail: './assets/media/comedy-emblem-ccc.jpg',
       category: 'F.E. TV Live Comedy',
-      duration: '2:31:13',
+      duration: '00:58',
       views: 3650,
       isLive: false,
       author: 'F.E. TV (@thefabulousstudio)',
@@ -384,7 +384,7 @@ export function buildFabulousExperienceContentSeed() {
 
 export function seedFabulousExperience(configManager) {
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-  const SEED_VERSION = 'fabulous-experience-v3-free-openmic';
+  const SEED_VERSION = 'fabulous-experience-v4-embed-verified';
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('fresh') === '1') return;
 
