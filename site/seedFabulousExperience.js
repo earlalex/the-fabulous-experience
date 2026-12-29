@@ -418,7 +418,7 @@ export function seedFabulousExperience(configManager) {
     configManager.current.navigation = NAV_ITEMS;
     configManager.current.features = { ...(configManager.current.features || {}), ...FE_FEATURES };
     const currentAdmins = Array.isArray(configManager.current.adminEmails)
-      ? configManager.current.adminEmails.filter((e) => e && e.toLowerCase() !== 'admin@earlalex.com')
+      ? configManager.current.adminEmails.filter((e) => e && !e.toLowerCase().endsWith('@earlalex.com'))
       : [];
     if (!currentAdmins.some((e) => e.toLowerCase() === PRIMARY_ADMIN)) {
       currentAdmins.unshift(PRIMARY_ADMIN);
@@ -436,7 +436,7 @@ export function seedFabulousExperience(configManager) {
     try {
       const existing = JSON.parse(localStorage.getItem('foundation_config') || '{}');
       const existingAdmins = Array.isArray(existing.adminEmails)
-        ? existing.adminEmails.filter((e) => e && e.toLowerCase() !== 'admin@earlalex.com')
+        ? existing.adminEmails.filter((e) => e && !e.toLowerCase().endsWith('@earlalex.com'))
         : [];
       if (!existingAdmins.some((e) => e.toLowerCase() === PRIMARY_ADMIN)) {
         existingAdmins.unshift(PRIMARY_ADMIN);

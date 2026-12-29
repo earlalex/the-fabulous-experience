@@ -61,6 +61,8 @@ export async function initSiteOverlay() {
     'Boris Shakarov',
     'Nick Stamos',
     'Kokora Productions',
-    "Barro's Pizza"
+    "Barro's Pizza",
+    'Innertainment Media',
+    'EarlAlex'
   ]);
 }

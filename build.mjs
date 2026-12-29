@@ -109,6 +109,16 @@ const HEAD_INJECT_HTML = `
           "availability": "https://schema.org/InStock",
           "url": "${SITE_URL}/events"
         },
+        "sponsor": {
+          "@type": "Organization",
+          "name": "Innertainment Media",
+          "url": "https://innertainment.media"
+        },
+        "contributor": {
+          "@type": "Person",
+          "name": "EarlAlex",
+          "url": "https://earlalex.com"
+        },
         "description": "FREE Friday Night Stand-Up Comedy & Open-Mic Competition (18+): sign-ups start at 7:30 PM MST, live show 8:00–10:00 PM with complimentary pizza & drinks (donations welcomed), weekly special word challenge, $50 1st-place cash prize, and 2nd & 3rd place prizes."
       }
     ]
