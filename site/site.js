@@ -4,7 +4,17 @@
 import { addAction, addFilter } from '../core/hooks.js';
 import { configManager } from '../core/config.js';
 import { themePresets } from '../core/theme.js';
-import { seedFabulousExperience } from './seedFabulousExperience.js';
+import { seedFabulousExperience, buildFabulousExperienceContentSeed } from './seedFabulousExperience.js';
+
+const CORE_DEMO_PRODUCT_IDS = new Set([
+  'handmade-artisan-mug',
+  'sovereign-botanical-oil',
+  'foundation-merch-hoodie',
+  'sovereign-dev-tee',
+  'architecture-starter-kit',
+  'ascension-summit-pass',
+  'ambient-focus-album'
+]);
 
 export async function initSiteOverlay() {
   try {
@@ -45,6 +55,21 @@ export async function initSiteOverlay() {
       boxShadow: '0 14px 36px rgba(0, 0, 0, 0.55)'
     }
   };
+
+  // Expose all Fabulous Experience sponsorships & merch cleanly via shop_catalog
+  // so every item gets an automatic working /detail?id=... and /product/<id> page
+  addFilter('shop_catalog', (existing) => {
+    const seededMap = buildFabulousExperienceContentSeed();
+    const seededProducts = Object.values(seededMap).filter((item) => item && item.type === 'product');
+    const byId = new Map();
+    seededProducts.forEach((p) => byId.set(p.id, p));
+    (existing || []).forEach((item) => {
+      if (!item?.id || CORE_DEMO_PRODUCT_IDS.has(item.id)) return;
+      const base = byId.get(item.id);
+      byId.set(item.id, base ? { ...base, ...item, pricing: { ...base.pricing, ...(item.pricing || {}) } } : item);
+    });
+    return Array.from(byId.values());
+  });
 
   addFilter('cart_tax_config', () => ({
     rate: 0.0805,

@@ -309,6 +309,9 @@ export function buildFabulousExperienceContentSeed() {
       id: 'fe-prod-sponsor-friday',
       title: 'Friday Comedy Presenting Sponsor (1 Show)',
       description: 'Own the room and the F.E. TV live stream: host shoutout, all 9 HD shop screens, and 4 VIP Lounge seats.',
+      longFormText: [
+        'Sponsor an upcoming Friday Night Comedy Showcase inside Grayhawk Plaza (20701 N. Scottsdale Rd, Suite 103C) with live stage intro shoutouts by host Nick Stamos, full logo & QR overlay across all 9 HD shop screens all night, recognition on the F.E. TV YouTube broadcast, and 4 front-row VIP Lounge seats for your guests.'
+      ],
       category: 'Sponsorships',
       pricing: { basePrice: 45000, currency: 'USD', paymentType: 'full_upfront' },
       tags: ['Sponsorship', 'Comedy', 'Scottsdale'],
@@ -324,6 +327,9 @@ export function buildFabulousExperienceContentSeed() {
       id: 'fe-prod-sponsor-monthly',
       title: '9-TV Network + Monthly Comedy Partner',
       description: '30-second HD spot rotating 7 days/week across all 9 Fabulous Cuts TVs PLUS weekly Friday Comedy screen takeover.',
+      longFormText: [
+        'Includes a 30-second HD commercial rotating daily across all 9 Fabulous Cuts North Scottsdale TVs 7 days a week, dedicated Friday Comedy Lounge sponsor rotation (6–10 PM), on-screen QR lead-capture with monthly creative swaps, plus 2 VIP tickets every Friday night.'
+      ],
       category: 'Sponsorships',
       pricing: { basePrice: 59900, currency: 'USD', paymentType: 'full_upfront' },
       tags: ['9-TV Ads', 'Sponsorship', 'Monthly'],
@@ -339,6 +345,9 @@ export function buildFabulousExperienceContentSeed() {
       id: 'fe-prod-sponsor-reality',
       title: 'Reality Series & Full Network Brand Partner',
       description: 'Featured sponsor integration on The Fabulous Reality Experience + priority 9-TV shop rotation + 4 monthly VIP passes.',
+      longFormText: [
+        'Full executive network brand partnership featuring on-camera or end-slate integration inside The Fabulous Reality Experience episodes, priority 30-second rotation across all 9 shop TVs, physical waiting-lounge display & QR cards in Grayhawk Plaza, plus 4 VIP Comedy Passes/month and a guest chair interview opportunity.'
+      ],
       category: 'Sponsorships',
       pricing: { basePrice: 99900, currency: 'USD', paymentType: 'full_upfront' },
       tags: ['Reality TV', 'Sponsorship', 'Executive'],
@@ -354,6 +363,9 @@ export function buildFabulousExperienceContentSeed() {
       id: 'fe-prod-merch-tee',
       title: 'The Fabulous Experience Heavyweight Stage Tee',
       description: 'Obsidian heavyweight cotton tee representing Scottsdale’s signature barbershop comedy & media lounge.',
+      longFormText: [
+        'Premium heavyweight obsidian cotton tee with bold stage-ready print. Available in sizes M through XXL for Friday night lounge pickup at Grayhawk Plaza or direct domestic shipping.'
+      ],
       category: 'Merch',
       pricing: { basePrice: 3400, currency: 'USD', paymentType: 'full_upfront' },
       tags: ['Merch', 'Apparel'],
@@ -384,7 +396,7 @@ export function buildFabulousExperienceContentSeed() {
 
 export function seedFabulousExperience(configManager) {
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
-  const SEED_VERSION = 'fabulous-experience-v4-embed-verified';
+  const SEED_VERSION = 'fabulous-experience-v5-product-details';
   const params = new URLSearchParams(window.location.search || '');
   if (params.get('fresh') === '1') return;
 
