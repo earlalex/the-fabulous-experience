@@ -40,9 +40,10 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 const SITE_URL = process.env.SITE_CANONICAL_URL || 'https://thefabulousexperience.com';
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="The Fabulous Experience in North Scottsdale — FREE Friday Open-Mic Stand-Up Comedy (Sign-ups 7:30 PM, Show 8–10 PM, free pizza &amp; drinks, donations welcomed, $50 1st-place cash prize), The Fabulous Reality Experience docu-series, and F.E. TV." />
+  <meta name="description" content="The Fabulous Experience in North Scottsdale: FREE Friday Open-Mic Stand-Up Comedy (7:30 PM, $50 cash prize, free pizza), Reality docu-series &amp; F.E. TV." />
   <link rel="canonical" href="${SITE_URL}/" />
-  <meta property="og:title" content="The Fabulous Experience | Scottsdale Comedy Lounge, Reality Series &amp; F.E. TV" />
+  <link rel="preload" as="image" href="./assets/media/comedy-crowd-inside.webp" fetchpriority="high" />
+  <meta property="og:title" content="The Fabulous Experience | Scottsdale Comedy &amp; Reality TV" />
   <meta property="og:description" content="Where Scottsdale entrepreneurship meets stand-up comedy &amp; authentic behind-the-chair storytelling. Reserve Friday Comedy seats, stream Season 1 Reality episodes, and watch F.E. TV." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${SITE_URL}/" />
@@ -62,6 +63,8 @@ const HEAD_INJECT_HTML = `
         "url": "${SITE_URL}/",
         "email": "contact@thefabulousexperience.com",
         "telephone": "+1-480-513-1099",
+        "areaServed": ["Scottsdale, AZ", "North Scottsdale", "Grayhawk", "Phoenix Metro, AZ"],
+        "dateModified": "2026-12-31",
         "logo": "${SITE_URL}/assets/media/fabulous-cuts-logo.png",
         "image": "${SITE_URL}/assets/media/comedy-crowd-inside.jpg",
         "address": {
@@ -120,6 +123,36 @@ const HEAD_INJECT_HTML = `
           "url": "https://earlalex.com"
         },
         "description": "FREE Friday Night Stand-Up Comedy & Open-Mic Competition (18+): sign-ups start at 7:30 PM MST, live show 8:00–10:00 PM with complimentary pizza & drinks (donations welcomed), weekly special word challenge, $50 1st-place cash prize, and 2nd & 3rd place prizes."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "${SITE_URL}/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When and where is The Fabulous Comedy Experience in Scottsdale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every Friday night (18+) inside Fabulous Cuts at Grayhawk Plaza, 20701 N. Scottsdale Rd, Suite 103C, Scottsdale, AZ 85255. Open-mic sign-ups begin at 7:30 PM MST and the live stand-up show runs 8:00–10:00 PM MST."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Friday Night Comedy cost and what prizes can comics win?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Admission is completely FREE with complimentary pizza and drinks (donations are welcomed to support local comedy). Competing comics weave a weekly secret word into their set for a $50 cash 1st-place prize plus 2nd and 3rd place prizes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is The Fabulous Reality Experience and F.E. TV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Fabulous Reality Experience is a behind-the-chair North Scottsdale docu-series hosted by Boris Shakarov with Kokora Productions, streaming alongside 300+ live comedy clips and broadcasts on F.E. TV."
+            }
+          }
+        ]
       }
     ]
   }
@@ -129,7 +162,13 @@ const HEAD_INJECT_HTML = `
 const SEO_FALLBACK_HTML = `
   <section class="fe-ssr-fallback" style="max-width:960px;margin:0 auto;padding:4rem 1.5rem;color:#f5f5f5;">
     <h1>The Fabulous Experience — Scottsdale Comedy Lounge, Reality Series &amp; F.E. TV</h1>
-    <p>Home of The Fabulous Comedy Experience (FREE Friday Open Mic — sign-ups 7:30 PM, live show 8–10 PM MST, free pizza &amp; drinks, donations welcomed, $50 1st-place cash prize + 2nd &amp; 3rd prizes &amp; weekly special word challenge), The Fabulous Reality Experience docu-series hosted by Boris Shakarov with Kokora Productions, and F.E. TV live broadcasts.</p>
+    <p>The Fabulous Experience is North Scottsdale's home for live Friday Night Stand-Up Comedy, behind-the-chair storytelling on The Fabulous Reality Experience, and original broadcasts on F.E. TV — founded by Boris Shakarov in Grayhawk Plaza.</p>
+    <h2>When and where is The Fabulous Comedy Experience?</h2>
+    <p>Every Friday night (18+) at 20701 N. Scottsdale Rd, Suite 103C, Scottsdale, AZ 85255. Open-mic comic sign-ups start at 7:30 PM MST and the live stand-up competition runs 8:00 PM to 10:00 PM MST with free pizza and drinks.</p>
+    <h2>How does the weekly open-mic comedy contest work?</h2>
+    <p>Admission is free and donations are welcomed. Competing stand-up comedians incorporate a weekly secret word into their set to compete for a $50 cash 1st-place prize plus 2nd and 3rd place prizes hosted alongside Nick Stamos and Crew of Creative Comedians.</p>
+    <h2>Where can I watch The Fabulous Reality Experience and F.E. TV?</h2>
+    <p>Stream Season 1 episodes produced with Kokora Productions and 300+ comedy reels directly in our Video Hub and on our official YouTube channels serving Scottsdale and Phoenix Metro audiences.</p>
     <ul>
       <li><a href="/events">FREE Friday Comedy RSVP, Contest Rules &amp; Donations</a></li>
       <li><a href="/videos">Watch The Fabulous Reality Experience &amp; F.E. TV Live Streams</a></li>
@@ -148,7 +187,7 @@ try {
     foundationRef: FOUNDATION_REF,
     localFoundationPath: corePath,
     siteName: 'the-fabulous-experience',
-    htmlTitle: 'The Fabulous Experience | Scottsdale Comedy Lounge, Reality Series & F.E. TV',
+    htmlTitle: 'The Fabulous Experience | Scottsdale Comedy & Reality TV',
     headInjectHtml: HEAD_INJECT_HTML,
     seoFallbackHtml: SEO_FALLBACK_HTML
   });
